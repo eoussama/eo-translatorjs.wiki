@@ -1,4 +1,4 @@
-> This documentation age exists for legacy purposes and is by no mean aimed at the V3 rewrite.
+> This documentation page exists for legacy purposes and is by no mean aimed at the V3 rewrite.
 
 ## How does this work?
 
