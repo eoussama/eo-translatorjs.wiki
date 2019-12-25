@@ -1,5 +1,5 @@
 <p align="center">
-    <img src="docs/assets/img/logo.svg" width="130" />
+    <img src="https://github.com/EOussama/eo-translatorjs/blob/master/docs/assets/img/logo.svg" width="130" />
     <h1 align="center">EO TranslatorJS</h1>
 </p>
 
