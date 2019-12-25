@@ -1,3 +1,8 @@
+<p align="center">
+    <img src="docs/assets/img/logo.svg" width="130" />
+    <h1 align="center">EO TranslatorJS</h1>
+</p>
+
 ## Origin
 
 What started as a quirky, fast, and slightly inefficient way to work out a translation solution for a static site I was working on back in the day evolved into a serious attempt of me to polish and publish a fine and dependable tool for browser web content translation.
