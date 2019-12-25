@@ -1,2 +1,2 @@
-[Origin](#origin)
-[Use case](#use-case)
+* [Origin](#origin)
+* [Use case](#use-case)
