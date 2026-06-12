@@ -1,112 +1,98 @@
-> This documentation page exists for legacy purposes and is by no mean aimed at the V3 rewrite.
+# V2 Documentation
 
-## How does this work?
+> ⚠️ **Legacy notice** — This page exists for historical reference only. It documents the original v2 API which has been entirely superseded by the v3 rewrite. For current usage see the [Home](Home) page and the [API Documentation](V3-Documentation) wiki page.
 
-Translator JS doesn't depend on any external APIs or resources to work, in fact, there is a crucial part of this magic that requires a little bit of work, but not the kind of work that made you look up a library for this need.
-You should create your own dictionary, containing the words and/or sentences you want to translate with their respective translations, and then target the whole web page or just a specific section.
-Not everything gets translated, only the elements that have the class `trnsjs`.
+---
+
+## How did it work?
+
+Translator JS v2 did not depend on any external APIs or resources. It required you to create a dictionary object containing the words and sentences you wanted to translate alongside their respective translations, then target the whole page or a specific section. Only elements carrying the class `trnsjs` would be translated.
 
 ## Syntax
-
-Something that scares people away from using most of the other libraries is their unnecessary complexity, after all, we use libraries to avoid that excessive pain. Translator JS operates on very minimalistic controllers. All you need to do is instantiate a Translator object and set it for work.
 
 ```js
 const translator = new Translator(dictionary, localLanguage);
 ```
 
-| dictionary                                                               | language                                                            |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------- |
-| An object containing all of the terms and their respective translations. | The code of the base language. By default, it's `en` for `english`. |
+| `dictionary` | `language` |
+|---|---|
+| An object containing all terms and their respective translations. | The code of the base language. Defaulted to `"en"` for English. |
+
+## Dictionary format
+
+Unlike the v3 format where the top level is the language key, in v2 the **top level was the translatable string** and each language was nested inside it:
+
+```js
+const dict = {
+  "Hello, world!": {
+    en: "Hello, world!",
+    es: "Hola, el mundo!",
+    fr: "Bonjour, le monde!",
+  },
+  Home: {
+    en: "Home",
+    es: "Inicio",
+    fr: "Accueil",
+  },
+};
+```
 
 ## Usage
 
-In order to start using Translator JS, you should first include it on your HTML file;
+Include the script in your HTML:
 
 ```html
 <script src="translate.js"></script>
 ```
 
-Now, we need to create a dictionary, an object that stores all of our translations.
+Create the dictionary and instantiate a translator:
 
-```javascript
-const dict = {
-  "Hello, world!": {
-    en: "Hello, world!",
-    es: "Hola, el mundo!",
-    fr: "Bonjour, le monde!"
-  },
-  "Quality serivces since 2003": {
-    en: "Quality serivces since 2003",
-    es: "Servicios de calidad desde 2003",
-    fr: "Des services de qualité depuis 2003"
-  },
-  Home: {
-    en: "Home",
-    es: "Inicio",
-    fr: "Accueil"
-  },
-  Skills: {
-    en: "Skills",
-    es: "Capacidad",
-    fr: "Compétences"
-  },
-  About: {
-    en: "About",
-    es: "Acerca de",
-    fr: "à propos"
-  },
-  Contact: {
-    en: "Contact",
-    es: "Contacto",
-    fr: "Contact"
-  }
-};
+```js
+const translator = new Translator(dict, "en");
 ```
 
-Now, that we have an object with all the terms we want to translate, and their respective translations, the name you choose for languages is important, in our case, they are `en`, `es` and `fr` indicating _English_, _Espagnol_ and _Français_ respectively. The could be called anything, however, for the sake of simplicity, we used those specific codes.
+Translate the page to French:
 
-Then we call the big dog.
-
-```javascript
-const translator = new Translator(dict, "en");
-
+```js
 translator.translate("fr");
 ```
 
-That still won't do anything, we are up for a last step, nothing major. We need to add the class `trnsjs` to the elements we want to translate.
+Mark the elements you want to translate with the class `trnsjs`:
 
 ```html
-<header>
-  <div class="inner">
-    <h1 class="trnsjs">Hello, world!</h1>
-    <h3 class="trnsjs">Quality serivces since 2003</h3>
-  </div>
-</header>
+<h1 class="trnsjs">Hello, world!</h1>
 <nav>
   <ul>
     <li><a href="#" class="trnsjs">Home</a></li>
-    <li><a href="#" class="trnsjs">Skills</a></li>
-    <li><a href="#" class="trnsjs">Contact</a></li>
-    <li><a href="#" class="trnsjs">About</a></li>
-    <li style="float: right;">
-      <select id="langSelect">
-        <option value="en">English</option>
-        <option value="es">Spanish</option>
-        <option value="fr">French</option>
-      </select>
-    </li>
   </ul>
 </nav>
 ```
 
-By calling that function, we've translated all translatable elements to their respective french translations.
-
-To target a specific part of the page, simply pass it as the first argument instead of the whole body.
-
-To check if a language is supported by your dictionary, simply call the following function.
+To translate only a specific section of the page, pass it as the first argument:
 
 ```js
-const language = "fr";
-
-translator.isValidLanguage(language);
+translator.translate("fr", document.querySelector("nav"));
 ```
+
+To check whether a language is supported by your dictionary:
+
+```js
+translator.isValidLanguage("fr"); // → true or false
+```
+
+---
+
+## What changed in v3?
+
+| Aspect | v2 | v3 |
+|---|---|---|
+| Dictionary structure | Top level = translatable string, nested = language | Top level = language, nested = translation key |
+| DOM marking | CSS class `trnsjs` | HTML attribute `eo-translator` |
+| Constructor | `new Translator(dict, lang)` | `new EOTranslator(dict, lang)` |
+| Translate method | `translator.translate(lang)` | `translator.translate(key, options?)` |
+| Nested keys | Not supported | Supported via dot notation (`"a.b.c"`) |
+| Parameter interpolation | Not supported | Supported via `{placeholder}` tokens |
+| DOM element translation | `translateElement()` not available | `translateElement(el, lang?)` |
+| Full DOM translation | `translator.translate(lang)` | `translator.translateDOM(container?, lang?)` |
+| Runtime CRUD | Not supported | `add(lang, key, value)` / `remove(lang, key)` |
+| Module formats | Browser only | Browser, CommonJS, AMD |
