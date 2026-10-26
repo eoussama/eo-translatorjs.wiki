@@ -16,9 +16,11 @@ const translator = new EOTranslator(dictionary, language);
 
 | `dictionary` _(required)_ | `language` _(optional)_ |
 |---|---|
-| A plain object containing all translation keys grouped by language code. | A string representing the default language. If omitted, the document's `lang` attribute is used; otherwise defaults to `"en"`. |
+| A plain object containing all translation keys grouped by language code. | A string representing the default language. If omitted, the first of the document's `lang` attribute and `"en"` that the dictionary has is used, then the dictionary's first language. |
 
 ## Installation
+
+Requires Node.js 24 or later on the server. The package is written in TypeScript and ships ES module and CommonJS builds with type declarations.
 
 ### npm / pnpm / yarn
 
@@ -30,11 +32,17 @@ pnpm add eo-translatorjs
 yarn add eo-translatorjs
 ```
 
+The package is also published to GitHub Packages as `@eoussama/eo-translatorjs`.
+
 ### Browser (script tag)
 
 ```html
-<script src="eo-translatorjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/eo-translatorjs@3/dist/index.iife.js"></script>
 ```
+
+This defines the `EOTranslator` class as a global. A UMD build (`dist/index.umd.js`) and a minified ES module (`dist/index.browser.mjs`) are available too.
+
+> **Upgrading from 3.1.3 or earlier?** `dist/eo-translatorjs.js` and `dist/eo-translatorjs.min.js` no longer exist. See the [migration guide](https://eo-translatorjs.ouss.es/guide/migration).
 
 ## Quick example
 
@@ -52,3 +60,5 @@ translator.translate("greeting", { lang: "fr" });   // → "Bonjour!"
 ```
 
 For the full API reference see the [**API Documentation**](V3-Documentation) wiki page.
+
+The guides, live demos and the generated API reference are on the docs site: **https://eo-translatorjs.ouss.es**
